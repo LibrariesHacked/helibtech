@@ -12,6 +12,8 @@ synopsis: Clarivate have announced that growing global participation has moved
   streamline cataloguing and support future discovery while preserving
   institutional choice and community-oriented governance for participating
   libraries.
+tags:
+  - Metadata
 published: true
 layout: news
 parent: News

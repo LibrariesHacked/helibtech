@@ -8,7 +8,7 @@ has_children: false
 ---
 # HELibTech open data
 
-HELibTech is committed to open data. All datasets on HELibTech can be can be freely used, re-used and redistributed by anyone under the most open Creative Commons Licence [CC0.](<>)
+HELibTech is committed to open data. All datasets on HELibTech can be can be freely used, re-used and redistributed by anyone under the most open Creative Commons Licence [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Any of our datasets can be re-used, adapted and re-published elsewhere as long as credit is given to Higher Education Library Technology (HELibTech) as the original data source. 
 

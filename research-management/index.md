@@ -7,7 +7,7 @@ has_children: true
 ---
 # Research management
 
-(See also the page on **[who uses what research system)](<>)**
+(See also the page on **[who uses what research system](/who-uses-what/who-uses-which-research-system)**)
 
 This section provides information on the systems that Higher Education institutions use to manage the research lifecycle. These are primarily:
 

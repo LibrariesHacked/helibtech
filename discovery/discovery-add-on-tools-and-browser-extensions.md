@@ -32,7 +32,7 @@ Libraries can create a customised linking label from Scholar search results e.g.
 
 A number of university libraries subscribe to LibKey Nomad allowing the browser extension to be downloaded across their network appearing by default on the university's computer image.
 
-See: [Simplifying and Enhancing Access to Full-Text Articles with LibKey Discovery](<>)[](https://ital.corejournals.org/index.php/ital/article/view/17264) discusses the implementation of LibKey in a discovery environment and how users responded.  Information Technology and Libraries (ITAL) June 2025
+See: [Simplifying and Enhancing Access to Full-Text Articles with LibKey Discovery](https://ital.corejournals.org/index.php/ital/article/view/17264) discusses the implementation of LibKey in a discovery environment and how users responded.  Information Technology and Libraries (ITAL) June 2025
 
 
 [Lean Library](https://www.technologyfromsage.com/products/lean-library-extension/)

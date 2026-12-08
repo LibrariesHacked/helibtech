@@ -1,78 +1,443 @@
+// HELibTech design tokens (aligned with Just the Docs light scheme & logo-no-background.svg)
+:root {
+  --hlt-brand: #1565c0;
+  --hlt-ink: #0f172a;
+  --hlt-muted: #475569;
+  --hlt-surface: #f8fafc;
+  --hlt-surface-alt: #f1f5f9;
+  --hlt-border: #e2e8f0;
+  --hlt-radius: 8px;
+}
+
+body {
+  color: var(--hlt-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Headings & typography
+.main-content {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--hlt-ink);
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--hlt-border);
+  }
+
+  blockquote {
+    border-left: 4px solid var(--hlt-brand);
+    background-color: var(--hlt-surface);
+    padding: 0.75rem 1.1rem;
+    border-radius: 0 var(--hlt-radius) var(--hlt-radius) 0;
+    color: var(--hlt-muted);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  img[src*="logo-no-background"] {
+    width: 440px;
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  iframe {
+    border: 0;
+    border-radius: var(--hlt-radius);
+  }
+}
+
+// Links — override Just the Docs's default purple (#7253ed) hover & underline gradient
 a,
+a:visited,
+.main-content a,
+.main-content a:visited {
+  color: var(--hlt-brand);
+  background-image: none !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--hlt-brand) 35%, transparent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: color-mix(in srgb, var(--hlt-brand) 78%, #000000) !important;
+    text-decoration-color: currentColor;
+    background-image: none !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--hlt-brand);
+  outline-offset: 2px;
+}
+
 .nav-list-expander,
 .icon {
-  color: #1565c0 !important;
+  color: var(--hlt-brand) !important;
 }
 
-.site-footer {
-  color: #5c5962 !important;
+// Sidebar, custom accessible scrollbar & navigation groupings
+.side-bar {
+  background-color: var(--hlt-surface);
+  border-right: 1px solid var(--hlt-border);
 }
 
-.table-wrapper {
-  box-shadow: none !important;
-}
+.side-bar,
+.site-nav {
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 
-table.display td {
-  background-color: #f5f6fa;
-}
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
 
-.metatags {
-  background-color: #f5f6fa;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #eeebee;
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-  p.label {
-    margin: 2px;
-    font-weight: bold;
-    text-transform: none;
-    background-color: #1565c0 !important;
+  &::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 999px;
 
-    a {
-      color: #fff !important;
+    &:hover {
+      background-color: #94a3b8;
     }
   }
 }
 
+.site-header {
+  height: auto;
+  max-height: none;
+  min-height: 3.25rem;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--hlt-border);
+}
+
+.site-title {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  text-decoration: none !important;
+}
+
+.site-logo {
+  max-height: 2.25rem;
+  width: auto;
+}
+
+@media (min-width: 50rem) {
+  .site-nav {
+    padding-top: 0.75rem !important;
+  }
+
+  .nav-list .nav-list-item {
+    font-size: 0.875rem !important;
+  }
+}
+
+// Logical group dividers in top-level navigation:
+// News (1) | HELibTech resources & directories (2-7) | Topic areas (8-18) | About our sponsors (19)
+.site-nav > .nav-list > .nav-list-item:nth-child(1),
+.site-nav > .nav-list > .nav-list-item:nth-child(7),
+.site-nav > .nav-list > .nav-list-item:nth-child(18) {
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--hlt-border);
+}
+
+.nav-list .nav-list-item .nav-list-link {
+  border-radius: 6px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: var(--hlt-surface-alt);
+    color: var(--hlt-ink) !important;
+  }
+
+  &.active {
+    font-weight: 600;
+    color: var(--hlt-brand) !important;
+    background-color: color-mix(in srgb, var(--hlt-brand) 10%, transparent);
+  }
+}
+
+// Aux links in top header (Tags, Privacy, Accessibility, Analytics)
+.aux-nav .aux-nav-list-item a {
+  text-decoration: none !important;
+  color: var(--hlt-muted) !important;
+  font-size: 0.85rem;
+
+  &:hover {
+    color: var(--hlt-brand) !important;
+  }
+}
+
+// Tables — ultra-simple, clean, borderless except hairline row dividers
+.table-wrapper {
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow-x: auto;
+  margin: 1rem 0 1.75rem;
+}
+
+.main-content table {
+  border-collapse: collapse;
+  width: 100%;
+  box-shadow: none !important;
+  font-size: 0.92rem;
+
+  th {
+    background-color: transparent !important;
+    color: var(--hlt-muted);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-align: left;
+    border: none !important;
+    border-bottom: 1.5px solid var(--hlt-border) !important;
+    padding: 0.55rem 0.75rem;
+  }
+
+  td {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--hlt-border) !important;
+    padding: 0.65rem 0.75rem;
+    vertical-align: top;
+  }
+
+  tbody tr:hover td {
+    background-color: var(--hlt-surface) !important;
+  }
+}
+
+table.display td {
+  background-color: transparent !important;
+}
+
+// Clean two-column listings (News, Webinars)
+.dated-list {
+  margin: 1rem 0 1.75rem;
+  border-top: 1px solid var(--hlt-border);
+}
+
+.dated-list-item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.35rem 1.25rem;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--hlt-border);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--hlt-surface);
+  }
+
+  @media (max-width: 36rem) {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+.dated-list-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hlt-muted);
+  white-space: nowrap;
+  padding-top: 0.15rem;
+}
+
+.dated-list-title {
+  font-weight: 600;
+  text-decoration: none !important;
+
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.dated-list-synopsis {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--hlt-muted);
+
+  p {
+    margin: 0;
+  }
+}
+
+// Callouts & synopses
+.callout,
+.synopsis {
+  border-radius: var(--hlt-radius);
+}
+
+// Metatags / tag pills
+.metatags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  background-color: var(--hlt-surface);
+  padding: 0.75rem 0.9rem;
+  margin-top: 1.5rem;
+  border-radius: var(--hlt-radius);
+  border: 1px solid var(--hlt-border);
+
+  p.label {
+    margin: 0;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: 999px;
+    color: var(--hlt-brand);
+    background-color: color-mix(in srgb, var(--hlt-brand) 12%, #ffffff) !important;
+    border: 1px solid color-mix(in srgb, var(--hlt-brand) 30%, transparent);
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    a {
+      color: var(--hlt-brand) !important;
+      text-decoration: none !important;
+    }
+
+    &:hover {
+      color: #fff;
+      background-color: var(--hlt-brand) !important;
+
+      a {
+        color: #fff !important;
+      }
+    }
+  }
+}
+
+// Table filter / select controls
 .sel-tableitem-wrap {
-  padding: 0.5rem 1rem 0.5rem 1rem;
+  padding: 0.5rem 1rem;
 }
 
 #sel-tableitem {
-  padding: 0.5rem 1rem 0.5rem 1rem;
+  padding: 0.5rem 1rem;
   font-size: 0.875rem;
   background-color: #fff;
-  color: #5c5962;
-  border: 0;
+  color: var(--hlt-muted);
+  border: 1px solid var(--hlt-border);
+  border-radius: 6px;
+}
+
+// PDF print button
+.pdf-print {
+  display: block;
+  text-align: center;
+
+  button {
+    background-color: var(--hlt-brand);
+    border: 1px solid var(--hlt-brand);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.75rem 1.4rem;
+    margin: 1rem 0;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Footer & Website Carbon Badge
+.site-footer {
+  color: var(--hlt-muted) !important;
+  border-top: 1px solid var(--hlt-border);
+  padding-top: 1rem;
 }
 
 #wcb {
   background-color: #fff;
   padding: 6px;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
 }
 
 #wcb_a {
   color: #fff !important;
 }
 
-@media (min-width: 50rem) and (min-width: 31.25rem) {
-  .nav-list .nav-list-item {
-    font-size: 0.9rem !important;
+// Style guide swatches
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.sg-swatch {
+  border: 1px solid var(--hlt-border);
+  border-radius: var(--hlt-radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.sg-swatch-colour {
+  height: 56px;
+}
+
+.sg-swatch-meta {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+
+  strong {
+    display: block;
+    color: var(--hlt-ink);
+  }
+
+  code {
+    font-size: 0.75rem;
+    color: var(--hlt-muted);
   }
 }
 
-.pdf-print {
-  display: block;
-  text-align: center;
-  button {
-    background-color: #1565c0;
-    border: 1px solid #1565c0;
-    color: white;
-    border-radius: 3px;
-    padding: 1em;
-    margin: 1em;
-    font-weight: bold;
-    font-size: 1.2em;
-    cursor: pointer;
+@media print {
+  .pdf-print,
+  #remark42 {
+    display: none;
   }
 }

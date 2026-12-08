@@ -61,9 +61,3 @@ HELibTech is generously sponsored by Technology from Sage, Open Fifth and Ken Ch
 The redevelopment of our site has also been possible through the support of the UKSG Innovation awards of which we were a winner at the last awards in 2023
 
 ![](/assets/images/uksg-logo.png)
-
-![]()
-
-![]()
-
-![]()

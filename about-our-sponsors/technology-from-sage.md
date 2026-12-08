@@ -81,23 +81,3 @@ Register your interest now to receive the new fourth Librarian Futures report, o
 Complete the form below to receive the report.
 
 [Sign up for the report](https://forms.office.com/r/YnuScFWfVe)
-
-[](https://forms.office.com/r/YnuScFWfVe)
-
-
-
-![]()
-
-
-
-[](https://us06web.zoom.us/webinar/register/3717429133830/WN_A1Pq4-FNRJWRTh51NY0O0Q#/registration)
-
-![]()
-
-
-
-
-
-![]()
-
-[](https://us06web.zoom.us/webinar/register/3717429133830/WN_A1Pq4-FNRJWRTh51NY0O0Q#/registration)

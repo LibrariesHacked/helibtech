@@ -101,7 +101,3 @@ See also [Marshall Breeding's Library Technology Guides dashboard ](https://libr
 You can also find out more detailed information about which institutions are using which products by visiting the [Who Uses What section of the site](https://www.helibtech.com/who-uses-what/)
 
 **Section updated September 2025**
-
-![](<>)
-
-![](<>)

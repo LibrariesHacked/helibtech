@@ -3,31 +3,19 @@
 | default: site.html_pages
 | where: "parent", page.title
 | where: "grand_parent", page.parent -%}
-
 {%- endif -%}
 
-<table class="display">
-  <thead>
-    <tr>
-      <th>
-        Date
-      </th>
-      <th>
-        Item
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    {% assign items = child_pages | sort: include.date_field | reverse %}
-    {% for child in items %}
-    <tr>
-      <td>
-        {{ child[include.date_field] | date: "%-d %B %Y" }}
-      </td>
-      <td>
-        <a href="{{ child.url | relative_url }}">{{ child.title }}</a>
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{%- assign items = child_pages | sort: include.date_field | reverse -%}
+<div class="dated-list">
+  {% for child in items %}
+  <article class="dated-list-item">
+    <div class="dated-list-date">
+      {%- if child[include.date_field] %}<time datetime="{{ child[include.date_field] | date_to_xmlschema }}">{{ child[include.date_field] | date: "%-d %b %Y" }}</time>{% endif -%}
+    </div>
+    <div class="dated-list-body">
+      <a class="dated-list-title" href="{{ child.url | relative_url }}">{{ child.title }}</a>
+      {%- if child.synopsis %}<div class="dated-list-synopsis">{{ child.synopsis | markdownify }}</div>{% endif -%}
+    </div>
+  </article>
+  {% endfor %}
+</div>

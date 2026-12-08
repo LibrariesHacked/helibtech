@@ -14,7 +14,7 @@ tags:
 
 ## Market shares of resource list solutions
 
-[Table of UK HE market shares](https://www.helibtech.com/learning-and-teaching/market-overview)[](<>)[](<>)
+[Table of UK HE market shares](https://www.helibtech.com/learning-and-teaching/market-overview)
 
 ## What are reading List/resource List solutions?
 

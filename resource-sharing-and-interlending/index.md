@@ -5,7 +5,7 @@ tags:
   - Resource sharing
 published: true
 layout: enhanced
-nav_order: 15
+nav_order: 16
 has_children: true
 ---
 # Resource sharing and interlending

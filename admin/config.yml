@@ -518,6 +518,29 @@ collections:
               default: false,
             }
 
+      - name: open_educational_resources_index
+        label: Open Educational Resources
+        file: open-educational-resources/index.md
+        create: false
+        fields:
+          - *TITLE
+          - *BODY
+          - *META_TAGS
+          - *PUBLISHED
+          - *DEFAULT_LAYOUT
+          - {
+              label: "Navigation order",
+              name: "nav_order",
+              widget: "hidden",
+              default: 14,
+            }
+          - {
+              label: "Has children",
+              name: "has_children",
+              widget: "hidden",
+              default: true,
+            }
+
       - name: research_management_index
         label: Research management
         file: research-management/index.md
@@ -894,6 +917,26 @@ collections:
           name: "parent",
           widget: "hidden",
           default: "Learning and teaching",
+        }
+
+  - name: "open_educational_resources"
+    label: "Open Educational Resources"
+    folder: "open-educational-resources"
+    create: true
+    filter:
+      field: parent
+      value: Open Educational Resources
+    fields:
+      - *TITLE
+      - *META_TAGS
+      - *BODY
+      - *PUBLISHED
+      - *DEFAULT_LAYOUT
+      - {
+          label: "Parent",
+          name: "parent",
+          widget: "hidden",
+          default: "Open Educational Resources",
         }
 
   - name: "research_management"

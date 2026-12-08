@@ -2,7 +2,7 @@
 title: Research management
 published: true
 layout: enhanced
-nav_order: 14
+nav_order: 15
 has_children: true
 ---
 # Research management
